@@ -247,28 +247,17 @@ export class PendragonEncounterSheet extends PendragonActorSheet {
       let counter = ctr + current;
       let tokenLabel = encNPC.name ?? actor.name;
       let tokenName = tokenLabel + "(" + counter + ")";
-      // Define token data
-      const tokenData = {
+      // Start from the actor's prototype token so its settings (bars, size, scale, ring...) are kept
+      const tokenDoc = await actor.getTokenDocument({
         name: tokenName,
-        actorId: actor.id,
         x: 1260 + 280 * ctr, // X position in pixels
         y: placeY, // Y position in pixels
         disposition: CONST.TOKEN_DISPOSITIONS.HOSTILE, // Hostile, Neutral, Friendly
         displayName: CONST.TOKEN_DISPLAY_MODES.ALWAYS,
         lockRotation: true,
-        vision: true,
         actorLink: false,
-        texture: {
-          src: actor.prototypeToken.texture.src,
-        },
-        ring: {
-          enabled: actor.prototypeToken.ring.enabled,
-          subject: {
-            texture: actor.prototypeToken.ring.subject.texture,
-          },
-        },
-      };
-      newTokens.push(tokenData);
+      });
+      newTokens.push(tokenDoc.toObject());
     }
     // Create the token in the current scene
     await canvas.scene.createEmbeddedDocuments("Token", newTokens);
