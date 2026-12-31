@@ -26,6 +26,12 @@
           <div class="stat-name left bold">{{localize 'PEN.padding'}}</div>
           <div class="stat-name-input"><input name="system.padding" type="text" value="{{item.system.padding}}"/></div>
         {{else}}
+          <div class="stat-name left bold">{{localize 'PEN.mountedPenalty'}}</div>
+          <div class="stat-name-input"><input name="system.mountedPenalty" type="text" value="{{item.system.mountedPenalty}}"/></div>
+          {{#if (ne item.system.mountedPenalty 0)}}
+            <div class="stat-name left bold">{{localize 'PEN.mountedPenaltyCharge'}}</div>
+            <div class="pad-icon"><a class="item-control item-toggle large-icon" data-property = "mountedChargePenalty" data-tooltip="{{localize 'PEN.dblClickToggle'}}"><i class="{{#if item.system.mountedChargePenalty}}fa-regular fa-square-check{{else}}fa-regular fa-square{{/if}}"></i></a></div>
+          {{/if}}
           <div class="stat-name left bold">{{localize 'PEN.missPenal'}}</div>
           <div class="stat-name-input"><input name="system.missPenalty" type="text" value="{{item.system.missPenalty}}"/></div>
           <div class="stat-name left bold">{{localize 'PEN.disadvantage'}}</div>

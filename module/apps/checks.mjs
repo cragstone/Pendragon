@@ -391,10 +391,14 @@ export class PENCheck {
         return;
       }
     }
-
+    const shield = await particActor.items.find((itm) => itm.type === "armour" && itm.system?.equipped && !itm.system?.type)
     //Adjust scores etc based on combat action
     switch (config.action) {
       case "mounted":
+        // Adjust weapon skill (not Horsemanship) for shield penalties
+        if (shield) {
+          config.targetScore = config.targetScore + shield.system.mountedPenalty;
+        }
         let horsemanship = (
           await particActor.items.filter((itm) => itm.flags.Pendragon?.pidFlag?.id === "i.skill.horsemanship")
         )[0];
@@ -409,6 +413,13 @@ export class PENCheck {
         }
         break;
       case "charge":
+        let weapon = particActor.items.get(config.itemId)
+        // Adjust weapon skill (not Charge) for shield penalties
+        if (shield && shield.system?.mountedChargePenalty) {
+          if (!["i.weapon.lance", "i.weapon.spear", "i.weapon.spear-1-h"].includes(weapon.flags?.Pendragon?.pidFlag?.id)) {
+            config.targetScore = config.targetScore + shield.system.mountedPenalty;
+          }
+        }
         let charge = await particActor.items.find((itm) => itm.flags.Pendragon?.pidFlag?.id === "i.skill.charge");
         if (!charge) {
           if (particActor.type != "npc") {
