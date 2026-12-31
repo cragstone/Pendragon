@@ -11,8 +11,12 @@
         <div data-itemid="{{skill._id}}" data-action="rollSkill" data-reference="{{skill.uuid}}">
           <span>{{skill.name}}</span>
         </div>
-        <button class="inline-control icon fa-regular fa-pen-to-square" data-action="editItem"></button>
         <span class="right">{{#if (gt skill.system.total 20)}}20(+{{skill.critical}}){{else}}{{skill.system.total}}{{/if}}</span>
+        <div class="slide-menu">
+            <button class="inline-control icon fa-regular fa-pen-to-square" data-action="editItem"></button>
+            <button class="inline-control icon fa-regular fa-trash" data-action="deleteItem"></button>
+            <button class="inline-control icon fa-light fa-toggle-off" data-action="toggleSlideMenu"></button>
+        </div>
       </li>
       {{/unless}}
     {{/each}}
@@ -28,8 +32,12 @@
         <div data-itemid="{{skill._id}}" data-action="rollSkill" data-reference="{{skill.uuid}}">
           <span>{{skill.name}}</span>
         </div>
-        <button class="inline-control icon fa-regular fa-pen-to-square" data-action="editItem"></button>
         <span class="right">{{#if (gt skill.system.total 20)}}20(+{{skill.critical}}){{else}}{{skill.system.total}}{{/if}}</span>
+        <div class="slide-menu">
+            <button class="inline-control icon fa-regular fa-pen-to-square" data-action="editItem"></button>
+            <button class="inline-control icon fa-regular fa-trash" data-action="deleteItem"></button>
+            <button class="inline-control icon fa-light fa-toggle-off" data-action="toggleSlideMenu"></button>
+        </div>
       </li>
       {{/if}}
     {{/each}}

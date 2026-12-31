@@ -12,6 +12,11 @@
             <span class="trait {{#if (lt trait.system.religious 0)}}religious {{/if}}{{#if (gt trait.system.oppvalue 15)}}famous{{/if}} {{#if (gt trait.system.oppvalue 20)}}exalted{{/if}}" data-type ="opptrait" data-itemid="{{trait._id}}" data-action="rollTrait">{{trait.system.oppName}}</span>
             <span class="centre"><a class="item-control large-icon" data-action="toggleOpposingXP" data-tooltip="{{localize 'PEN.dblClickToggle'}}"><i class="{{#if trait.system.oppXP}}fa-regular fa-square-check{{else}}fa-regular fa-square{{/if}}"></i></a></span>
             <span class="right {{#if (gt trait.system.oppvalue 15)}}famous{{/if}} {{#if (gt trait.system.oppvalue 20)}}exalted{{/if}}">{{trait.system.oppvalue}}</span>
+            <div class="slide-menu">
+                <button class="inline-control icon fa-regular fa-pen-to-square" data-action="editItem"></button>
+                <button class="inline-control icon fa-regular fa-trash" data-action="deleteItem"></button>
+                <button class="inline-control icon fa-light fa-toggle-off" data-action="toggleSlideMenu"></button>
+            </div>
         </li>
         {{/each}}
       </ol>

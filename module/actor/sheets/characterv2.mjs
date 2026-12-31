@@ -1,6 +1,4 @@
 import { PENCombat } from "../../apps/combat.mjs";
-//import { PENWinter } from "../../apps/winterPhase.mjs";
-//import { PENCharCreate } from "../../apps/charCreate.mjs";
 import { PENactorItemDrop } from "../actor-itemDrop.mjs";
 import { PENSelectLists } from "../../apps/select-lists.mjs";
 import { PENUtilities } from "../../apps/utilities.mjs";
@@ -52,6 +50,7 @@ export class PendragonCharacterSheetv2 extends PendragonActorSheet {
       switchHorse: this._onSwitchHorse,
       goToEquipment: this._onGoToEquipment,
       switchSheet: this._onSwitchSheet,
+      toggleSlideMenu: this.#toggleSlideMenu,
       // automated combat actions
       combatAction: this._declareCombatAction,
       toggleCondition: this.#toggleCondition,
@@ -731,6 +730,11 @@ export class PendragonCharacterSheetv2 extends PendragonActorSheet {
     const { itemid } = target.closest("[data-itemid]")?.dataset ?? {};
     const item = this.actor.items.get(itemid);
     item.sheet.render(true);
+  }
+
+  static async #toggleSlideMenu(event, target) {
+    const menu = target.closest(".slide-menu");
+    menu?.classList.toggle("open");
   }
 
   static async #onDeleteItem(event, target) {
