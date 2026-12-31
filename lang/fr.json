@@ -945,6 +945,8 @@
   "PEN.motherDies": "Mère morte en couche",
   "PEN.motto": "Devise",
   "PEN.mounted": "Monté",
+  "PEN.mountedPenalty": "Amende montée",
+  "PEN.mountedPenaltyCharge": "S'applique aux frais",
   "PEN.mountsHorse": "{name} monte sur leur cheval.",
   "PEN.mov": "MVT",
   "PEN.move": "Mouvement",

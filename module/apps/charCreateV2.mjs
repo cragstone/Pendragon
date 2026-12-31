@@ -782,7 +782,7 @@ export class PENCharCreateV2 {
       for (let thisTrait of theseTraits) {
         list.push(thisTrait.pid);
       }
-      let traits = actor.items.filter((itm) => itm.type === "trait");
+      let traits = actor.items.filter((itm) => itm.type === "trait")
       let changes = traits
         .filter((rTrait) => list.includes(rTrait.flags.Pendragon.pidFlag.id))
         .map((rTrait) => {
@@ -790,6 +790,16 @@ export class PENCharCreateV2 {
         });
       await Item.updateDocuments(changes, { parent: actor });
     }
+    //Check for trait starting at 16 and a relgious skill and adjust if necessary
+      let changes = actor.items.filter((itm)=> itm.type === 'trait')
+        .filter((itm)=> itm.system.religious !=0 && itm.system.archetype !=0)
+        .filter((itm)=> Math.abs(itm.system.archetype + itm.system.religious) >6)
+        .filter((itm)=> itm.flags?.Pendragon?.pidFlag?.id != 'i.trait.valorous')
+        .map((tTrait) => {
+          return { _id: tTrait.id, 'system.archetype': tTrait.system.archetype - tTrait.system.religious}
+        })
+      await Item.updateDocuments(changes, { parent: actor });
+
     //Add relevant religious skill from the Religion item if one is there
     if (religion.system.deity.length > 0) {
       //Check to see if actor has the religion skill already

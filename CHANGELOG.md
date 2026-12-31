@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 14.30
+- Adding tokens from Encounters now keeps more of your token settings in place(thanks to Tontione)
+- In constructed mode in Character Creation selected "16" trait is reduced if also a religious trait so net score is 16
+
+
 ## 14.29
 
 - If damage for a weapon is "0D6" (such as a 2 Handed Hafted weapon using Brawling damage) then the "0D6" is no longer shown

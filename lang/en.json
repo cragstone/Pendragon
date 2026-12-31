@@ -946,6 +946,8 @@
   "PEN.motherDies": "The mother died in childbirth",
   "PEN.motto": "Motto",
   "PEN.mounted": "Mounted",
+  "PEN.mountedPenalty": "Mounted Penalty",
+  "PEN.mountedPenaltyCharge": "Applies to charge",
   "PEN.mountsHorse": "{name} mounts their horse.",
   "PEN.mov": "MOV",
   "PEN.move": "Move",
