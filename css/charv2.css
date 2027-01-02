@@ -258,6 +258,7 @@
     margin: 0 0 1em;
     li {
       display: grid;
+      align-items: center;
       grid-column: 1/-1;
       grid-template-columns: subgrid;
       padding: 0.5em 0.5em 0.5em 0;
@@ -265,6 +266,31 @@
     li:nth-child(even) {
       background-color: var(--pd-light-row);
     }
+  }
+  li:hover .slide-menu {display:flex;}
+  li:has(.slide-menu) {
+    position:relative;
+    transition: 0.3s ease-in-out;
+  }
+  li:has(.slide-menu.open) {
+    transform: translateX(-11ch);
+    clip-path: inset(0 -14ch 0 12ch);
+    .slide-menu {
+      display: flex;
+      width: 11ch;
+      right: -13ch;
+      background-color: oklch(from var(--pendragon-gold) l c h / 0.8);
+      border-radius: 1ch;
+    }
+  }
+  .slide-menu {
+    position: absolute;
+    right: -2ch;
+    display: none;
+    width: 3ch;
+    overflow-x: hidden;
+    justify-content: flex-end;
+    transition: 0.3s ease-in-out;
   }
   & [data-tab="traits"] ol.trait-grid2 {
     grid-template-columns: 2em 2em 1fr min-content 1fr 2em 2em;
@@ -320,7 +346,7 @@
     --pill-size: 9px;
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 0.5rem;
+    gap: 2ch;
     height: 100%;
     & .skill-list {
       display: block;
@@ -334,18 +360,10 @@
       font-size: 1rem;
       break-inside: avoid;
       display: grid;
-      grid-template-columns: 2em 1fr 1em min-content;
+      grid-template-columns: 2em 1fr min-content;
       gap: 0em 0.5em;
       align-items: center;
       padding: 0.25em 0.5em 0.25em 0;
-      button.inline-control {
-        opacity: 0;
-        transition: opacity 0.5s;
-      }
-      &:focus button.inline-control,
-      &:hover button.inline-control {
-        opacity: 1;
-      }
     }
     & li:nth-child(even) {
       background-color: var(--pd-light-row);
@@ -479,6 +497,14 @@
     }
     & h3 {
       font-size: 1.2em;
+    }
+    & h3:has(.inline-control) {
+      display: grid;
+      grid-template-columns: 24px 24px auto 24px 24px;
+      gap: 0.5em;
+      span {
+        grid-column-start: 3;
+      }
     }
     & .active {
       text-align: center;
