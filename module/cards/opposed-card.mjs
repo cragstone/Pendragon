@@ -5,11 +5,11 @@ export class OPCard {
   static async OPAdd(config, msgId) {
     if (game.user.isGM) {
       let targetMsg = await game.messages.get(msgId);
-      if (targetMsg.flags.Pendragon.chatCard.length >= 2 && ["CO"].includes(targetMsg.flags.Pendragon.cardType)) {
+      if (targetMsg?.flags?.Pendragon?.chatCard.length >= 2 && ["CO"].includes(targetMsg.flags.Pendragon.cardType)) {
         ui.notifications.warn(game.i18n.localize("PEN.resolveMax2"));
         return;
       } else if (
-        targetMsg.flags.Pendragon.chatCard.length >= 5 &&
+        targetMsg?.flags?.Pendragon?.chatCard.length >= 5 &&
         ["OP"].includes(targetMsg.flags.Pendragon.cardType)
       ) {
         ui.notifications.warn(game.i18n.localize("PEN.resolveMax5"));

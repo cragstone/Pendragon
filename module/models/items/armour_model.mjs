@@ -19,6 +19,8 @@ export class ArmourData extends foundry.abstract.TypeDataModel {
       denarii: new NumberField({ ...requiredInteger, min: 0, initial: 0 }),
       ap: new NumberField({ ...requiredInteger, initial: 0 }),
       missPenalty: new NumberField({ ...requiredInteger, initial: 0 }),
+      mountedPenalty: new NumberField({ ...requiredInteger, initial: 0 }),
+      mountedChargePenalty: new BooleanField({ initial: false }),
       yearAvailable: new NumberField({ ...requiredInteger, initial: 0 }),
     };
   }
