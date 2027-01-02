@@ -108,7 +108,7 @@ export class PendragonArmourSheet extends PendragonItemSheet {
     event.preventDefault();
     const prop = event.currentTarget.closest(".item-toggle").dataset.property;
     let checkProp = "";
-    if (["equipped", "poor","mountedChargePenalty"].includes(prop)) {
+    if (["equipped", "poor", "mountedChargePenalty"].includes(prop)) {
       checkProp = { [`system.${prop}`]: !this.item.system[prop] };
     } else if (prop === "armour") {
       //If type != true = shield, then change to armour (true)

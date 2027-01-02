@@ -1,6 +1,16 @@
 # CHANGELOG
 
+## 14.31
+
+- Shields now have a mounted penalty value and a mounted charge flag
+- The mounted penalty is applied to all weapons when mounted (applied at the point a combat roll is made) except
+- If the mounted charge flag is off AND you are using a spear or lance
+- A macro has been added to the system so that you can update all in game actors after you've either updated any modules or altered your own compendia
+- PLEASE NOTE THAT THIS MACRO WILL NOT RUN AUTOMATICALLY - YOU WILL NEED TO RUN IT
+- Tweak to Character Generation in constructed mode so the selected trait will stay at 16 even where the religion would reduce the score (e.g. Chaste and Pagan)
+
 ## 14.30
+
 - Adding tokens from Encounters now keeps more of your token settings in place(thanks to Tontione)
 - In constructed mode in Character Creation selected "16" trait is reduced if also a religious trait so net score is 16
 

@@ -156,39 +156,37 @@ export class CombatAction {
         skillId: weapon.system.sourceId,
       };
     }
-    const shield = await actor.items.find((itm) => itm.type === "armour" && itm.system?.equipped && !itm.system?.type)
-    let shieldPenalty = shield ? shield.system.mountedPenalty : 0;
+    const equippedShield = await actor.items.find(
+      (itm) => itm.type === "armour" && itm.system?.equipped && !itm.system?.type,
+    );
+    let shieldPenalty = equippedShield ? equippedShield.system.mountedPenalty : 0;
 
     //Apply shield penalty to Mounted Weapon skill, unless charge (dealt with separately)
     if (actor.isMounted && action != CombatAction.CHARGE) {
-      currentWeapon.total += shieldPenalty
+      currentWeapon.total += shieldPenalty;
     }
 
     // mounted charge adjustments
     if (action == CombatAction.CHARGE) {
       //Adjust shield penalty
-      if (shield && !shield.system?.mountedChargePenalty) {
-        if (["i.weapon.lance", "i.weapon.spear", "i.weapon.spear-1-h"].includes(weapon.flags?.Pendragon?.pidFlag?.id)) {
-          shieldPenalty = 0
+      if (equippedShield && !equippedShield.system?.mountedChargePenalty) {
+        if (await this.hasChargeWeapon(weapon)) {
+          shieldPenalty = 0;
         }
       }
       // Apply shield penalty to weapon skill before restricting for Charge
-      currentWeapon.total += shieldPenalty
+      currentWeapon.total += shieldPenalty;
       // expected to be on combat trained horse
       const horseDamage = actor.currentHorse().system.chargeDmg;
       currentWeapon.skillId = actor.getItemByPid("i.skill.charge")?.id;
       // effective charge skill is lower of charge or weapon skill
       const chargeSkillTotal = actor.getSkillTotal("i.skill.charge");
       //If using a weapon other than Lance or Spear then restrict the Charge Skill
-      if (
-        !(["i.weapon.lance", "i.weapon.spear", "i.weapon.spear-1-h"].includes(weapon.flags?.Pendragon?.pidFlag?.id)) ||
-        (["i.weapon.spear-thrown"].includes(weapon.flags?.Pendragon?.pidFlag?.id))
-      ) {
+      if (!(await this.hasChargeWeapon(weapon))) {
         currentWeapon.total = Math.min(chargeSkillTotal, currentWeapon.total);
       }
-      // if dmgChar = "h" use the horse's charge damage
-      // TODO: special case spear as lance
-      if (weapon && weapon.system.damageChar == "h") {
+      // if dmgChar = "h" or using spear/lance use the horse's charge damage
+      if (weapon && (weapon.system.damageChar == "h" || (await this.hasChargeWeapon(weapon)))) {
         currentWeapon.damage = horseDamage;
       }
       if (weapon && weapon.system.damageChar != "h") {
@@ -946,5 +944,9 @@ export class CombatAction {
     const html = await PENCheck.startChat(chatMsgData);
     const msgID = await PENCheck.showChat(html, chatMsgData);
     return msgID;
+  }
+
+  static async hasChargeWeapon(weapon) {
+    return ["i.weapon.lance", "i.weapon.spear", "i.weapon.spear-1-h"].includes(weapon.flags?.Pendragon?.pidFlag?.id);
   }
 }

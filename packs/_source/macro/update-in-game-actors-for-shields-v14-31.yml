@@ -1,0 +1,45 @@
+name: Update in-game Actors for Shields (v14.31)
+type: script
+command: |-
+  let shields = [];
+  for (let actor of game.actors) {
+    for (let item of actor.items) {
+      if (item.type != 'armour') continue;
+      if (item.system.type) continue;
+      const shield = await await game.system.api.pid.fromPIDBest({ pid: item?.flags?.Pendragon?.pidFlag?.id });
+      if (shield.length < 1) {
+        console.log("No match", actor.name, item.name)
+        continue;
+      }
+      if (!await shields.some((s)=>s.flags?.Pendragon?.pidFlag?.id === shield[0].flags?.Pendragon?.pidFlag?.id)) {
+      shields.push(shield[0])
+      }
+      let newShield = await shields.find((s)=>s.flags?.Pendragon?.pidFlag?.id === item.flags?.Pendragon?.pidFlag?.id)
+      await item.update({
+        'system.disadvantage': newShield.system.disadvantage,
+        'system.mountedPenalty': newShield.system.mountedPenalty,
+        'system.mountedChargePenalty': newShield.system.mountedChargePenalty     
+      })
+    }
+  }
+  console.log("Actor Sheilds Updated")
+img: icons/svg/shield.svg
+_id: dS1L3noyoeNKakP2
+author: null
+approver: null
+scope: global
+folder: null
+ownership:
+  default: 0
+flags: {}
+_stats:
+  coreVersion: '14.371'
+  systemId: Pendragon
+  systemVersion: '14.30'
+  createdTime: 1798879804267
+  modifiedTime: 1798880647882
+  lastModifiedBy: pendragonBuilder
+  duplicateSource: null
+  exportSource: null
+sort: 200000
+_key: '!macros!dS1L3noyoeNKakP2'
